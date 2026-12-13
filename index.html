@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام إدارة الصيدلية — المميزات والشاشات</title>
+<meta name="claude:search" content="صفحة عربية تعريفية بنظام إدارة صيدلية: المميزات، وشرح كل صفحة ومين يستخدمها، والأدوار، وقائمة الحاجات اللي لسه هتتعمل. Arabic feature overview and roadmap for a pharmacy management system.">
+<style>
+  :root {
+    --bg: #f6f8fa; --card: #ffffff; --text: #17212b; --muted: #5b6b7a; --line: #dfe6ec;
+    --accent: #0f8a6c; --accent-soft: #e3f4ee; --warn: #9a6200; --warn-soft: #fdf1d8;
+    --later: #3f5f9e; --later-soft: #e8eefb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1017; --card: #131b25; --text: #e6edf3; --muted: #93a4b5; --line: #243142;
+      --accent: #34d399; --accent-soft: #10302a; --warn: #fbbf4d; --warn-soft: #332611;
+      --later: #9db8f5; --later-soft: #182540;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.75 "Segoe UI", Tahoma, Arial, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 44px 0 20px; }
+  h1 { margin: 0; font-size: 2rem; line-height: 1.35; }
+  h2 { margin: 48px 0 6px; font-size: 1.45rem; }
+  h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  p { margin: 0; }
+  .lead { color: var(--muted); margin-top: 8px; max-width: 70ch; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  nav { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
+  nav a { color: var(--text); text-decoration: none; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-size: .92rem; }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+  section { scroll-margin-top: 70px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; break-inside: avoid; }
+  ul { margin: 0; padding-inline-start: 20px; }
+  li { margin: 3px 0; }
+  li::marker { color: var(--accent); }
+  .page-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); font-size: 1.2rem; }
+  .who { display: inline-block; margin-top: 10px; font-size: .82rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 12px; }
+  .note { border: 1px solid var(--warn); background: var(--warn-soft); border-radius: 14px; padding: 16px 18px; }
+  .todo h3 { display: inline-block; border-radius: 999px; padding: 2px 14px; font-size: .95rem; margin-bottom: 10px; }
+  .now h3 { background: var(--warn-soft); color: var(--warn); }
+  .now li::marker { color: var(--warn); }
+  .next h3, .far h3 { background: var(--later-soft); color: var(--later); }
+  .next li::marker, .far li::marker { color: var(--later); }
+  footer { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 48px; padding: 18px 0 40px; }
+  @media print {
+    :root { --bg: #fff; --card: #fff; --text: #000; --muted: #444; --line: #ccc; }
+    nav { display: none; }
+    body { font-size: 12px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>💊 نظام إدارة الصيدلية</h1>
+  <p class="lead">بيع ومخزون ومشتريات وعملاء وموظفين في نظام واحد، بواجهة عربي، شغال على المتصفح من الكمبيوتر أو الموبايل. الصفحة دي فيها كل اللي اتعمل لحد 13 ديسمبر 2026، واللي لسه.</p>
+</header>
+
+<nav aria-label="أقسام الصفحة">
+  <div class="wrap">
+    <a href="#features">المميزات</a>
+    <a href="#pages">الصفحات</a>
+    <a href="#roles">المستخدمين</a>
+    <a href="#todo">لسه هيتعمل</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="features">
+  <h2>المميزات</h2>
+  <p class="sub">اللي السيستم بيعمله دلوقتي.</p>
+  <div class="grid">
+    <div class="card"><h3>🛒 البيع</h3><ul>
+      <li>قارئ باركود، أو كاميرا، أو بحث بالاسم والمادة الفعالة</li>
+      <li>بيع بالعلبة أو الشريط</li>
+      <li>السحب من الأقرب انتهاءً (FEFO)، ومنع المنتهي والمسحوب</li>
+      <li>تعليق السلة واستئنافها</li>
+      <li>الفاتورة المفتوحة بتفضل لو غيّرت الصفحة، وزرار لإلغائها</li>
+      <li>إيصال حراري 80 مم</li>
+      <li>اختصارات F2 و F9 و Esc</li>
+    </ul></div>
+    <div class="card"><h3>💵 الدفع والخزنة</h3><ul>
+      <li>نقدي، بطاقة، محفظة، إنستاباي، تحويل</li>
+      <li>دفع مقسّم بأكتر من طريقة</li>
+      <li>ورديات كاش بقفل أعمى: الموظف ميشوفش المتوقع</li>
+      <li>سقف خصم لكل مستخدم</li>
+      <li>مرتجع جزئي، وإلغاء الفاتورة في نفس اليوم</li>
+    </ul></div>
+    <div class="card"><h3>📒 الآجل والتأمين والدليفري</h3><ul>
+      <li>حد آجل لكل عميل، وكشف حساب وتحصيل</li>
+      <li>شركات تأمين بنسبة تحمّل، ومطالبات قابلة للتصدير</li>
+      <li>طلبات توصيل، واسم الطيار، وحالة الطلب</li>
+      <li>الدفع عند الاستلام، والتحصيل يدخل وردية اللي استلم</li>
+    </ul></div>
+    <div class="card"><h3>📦 المخزون</h3><ul>
+      <li>أصناف وتشغيلات، بسعر وتكلفة لكل تشغيلة</li>
+      <li>تنبيه قرب الانتهاء (90 يوم) وتحت حد الطلب</li>
+      <li>كشف مرتجعات الإكسبير حسب المورد</li>
+      <li>قراءة QR و DataMatrix من العبوة</li>
+      <li>جرد، وتالف، وإعدام منتهي</li>
+      <li>تحويل بين الفروع بإرسال واستلام</li>
+      <li>استيراد كتالوج أدوية من CSV أو JSON</li>
+    </ul></div>
+    <div class="card"><h3>💡 البدائل والنواقص</h3><ul>
+      <li>الصنف الخلصان: يعرض البدائل بنفس المادة الفعالة</li>
+      <li>دليل أدوية خارجي للصنف غير المسجل (محتاج نت)</li>
+      <li>يقولك الصنف متوفر في أنهي فرع</li>
+      <li>الدوا غير المتاح يتسجل في النواقص لوحده</li>
+      <li>إبلاغ العميل على واتساب لما الدوا يوصل</li>
+    </ul></div>
+    <div class="card"><h3>🤝 المشتريات</h3><ul>
+      <li>موردين وعروض أسعار</li>
+      <li>مقارنة التكلفة الحقيقية بعد الخصم والبونص والشحن</li>
+      <li>أوامر شراء</li>
+      <li>استلام بمطابقة الناقص والزيادة والتالف، والمخزون يزيد لوحده</li>
+    </ul></div>
+    <div class="card"><h3>👥 العملاء</h3><ul>
+      <li>بيانات العميل والأمراض المزمنة</li>
+      <li>رادار العملاء اللي بطّلوا يشتروا، بزرار واتساب</li>
+      <li>أرشيف الفواتير وإعادة الطباعة</li>
+    </ul></div>
+    <div class="card"><h3>💼 الموظفين</h3><ul>
+      <li>حضور تلقائي مع أول دخول، ودقايق التأخير</li>
+      <li>مؤشرات أداء ولوحة متصدرين</li>
+      <li>رواتب بالعمولة والخصومات، باعتماد المدير</li>
+    </ul></div>
+    <div class="card"><h3>📊 التقارير والمتابعة</h3><ul>
+      <li>المبيعات والمرتجعات وطرق الدفع</li>
+      <li>مبيعات كل موظف، والأكثر مبيعاً، ومجمل الربح</li>
+      <li>كل الفروع للمدير، وطباعة</li>
+      <li>تصدير كل البيانات Excel</li>
+      <li>سجل تدقيق للعمليات الحساسة (لسه من غير شاشة)</li>
+    </ul></div>
+    <div class="card"><h3>🔒 التشغيل والأمان</h3><ul>
+      <li>البيع العادي شغال من غير نت ويترفع لوحده</li>
+      <li>أكتر من فرع، وكل موظف يشوف فرعه</li>
+      <li>صلاحيات لكل دور ولكل شخص</li>
+      <li>قفل الحساب بعد محاولات دخول غلط</li>
+      <li>نسخة احتياطية يومية، ونسخة أونلاين مشفّرة اختيارية</li>
+      <li>HTTPS اختياري، ومتابعة من برا عن طريق Cloudflare (محتاجين إعداد)</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="pages">
+  <h2>الصفحات</h2>
+  <p class="sub">كل صفحة بتعمل إيه، ومين بيشوفها.</p>
+  <div class="grid">
+    <div class="card"><div class="page-head"><span class="icon">🔑</span><h3>تسجيل الدخول</h3></div><p>اسم المستخدم وكلمة السر. أول دخول في اليوم بيتسجل حضور.</p><span class="who">الكل</span></div>
+    <div class="card"><div class="page-head"><span class="icon">🛒</span><h3>نقطة البيع</h3></div><p>شاشة الكاشير: مسح الأصناف، ربط العميل، الدفع، فتح وقفل الوردية.</p><span class="who">كل الموظفين</span></div>
+    <div class="card"><div class="page-head"><span class="icon">📦</span><h3>المخزون والتشغيلات</h3></div><p>الأصناف ورصيدها وصلاحيتها، استلام تشغيلة، التنبيهات، مطالبات الإكسبير، الاستيراد والتصدير.</p><span class="who">الكل، والأزرار حسب الصلاحية</span></div>
+    <div class="card"><div class="page-head"><span class="icon">🤝</span><h3>المشتريات والموردين</h3></div><p>الموردين وعروضهم، مقارنة الأسعار، أوامر الشراء واستلامها.</p><span class="who">المدير والصيدلي</span></div>
+    <div class="card"><div class="page-head"><span class="icon">👥</span><h3>العملاء</h3></div><p>دليل العملاء، رادار الرواكد، أرشيف الفواتير والمرتجع، كشف حساب الآجل.</p><span class="who">كل الموظفين</span></div>
+    <div class="card"><div class="page-head"><span class="icon">📝</span><h3>دفتر النواقص</h3></div><p>الأدوية المطلوبة وغير المتاحة، ومتابعتها لحد ما توصل ويتبلّغ العميل.</p><span class="who">كل الموظفين</span></div>
+    <div class="card"><div class="page-head"><span class="icon">📋</span><h3>الجرد والتسوية</h3></div><p>تعد الرف وتسجّل الفرق، أو تشيل تالف ومنتهي، مع سجل بكل تسوية.</p><span class="who">المدير، أو بصلاحية</span></div>
+    <div class="card"><div class="page-head"><span class="icon">📊</span><h3>التقارير</h3></div><p>قفل اليوم وأرقام أي فترة لحد 3 شهور.</p><span class="who">المدير، أو بصلاحية</span></div>
+    <div class="card"><div class="page-head"><span class="icon">🛵</span><h3>الدليفري</h3></div><p>متابعة الطلبات: خرج، اتسلّم، ما اتسلّمش، وتحصيل الفلوس من الطيار.</p><span class="who">كل الموظفين</span></div>
+    <div class="card"><div class="page-head"><span class="icon">🔁</span><h3>التحويل بين الفروع</h3></div><p>إرسال بضاعة لفرع تاني، واستلامها أو إلغاؤها.</p><span class="who">المدير والصيدلي</span></div>
+    <div class="card"><div class="page-head"><span class="icon">🏥</span><h3>التأمين</h3></div><p>شركات التأمين ومطالباتها: معلّقة، اتبعتت، اتحصّلت.</p><span class="who">المدير، أو بصلاحية</span></div>
+    <div class="card"><div class="page-head"><span class="icon">🔐</span><h3>المستخدمين والصلاحيات</h3></div><p>إضافة الموظفين، أدوارهم وصلاحياتهم، المرتب ومواعيد الشيفت.</p><span class="who">المدير فقط</span></div>
+    <div class="card"><div class="page-head"><span class="icon">🏪</span><h3>إدارة الفروع</h3></div><p>إضافة وتعديل وتعطيل الفروع.</p><span class="who">المدير فقط</span></div>
+    <div class="card"><div class="page-head"><span class="icon">💼</span><h3>الموارد البشرية والرواتب</h3></div><p>الحضور، لوحة المتصدرين، احتساب الرواتب واعتمادها.</p><span class="who">حسب الصلاحية</span></div>
+  </div>
+</section>
+
+<section id="roles">
+  <h2>المستخدمين</h2>
+  <p class="sub">تلات أدوار، والمدير يقدر يزوّد أو يشيل صلاحية لأي شخص.</p>
+  <div class="grid">
+    <div class="card"><h3>المدير</h3><p>كل حاجة، بما فيها المستخدمين والفروع.</p></div>
+    <div class="card"><h3>صيدلي</h3><p>البيع والمرتجع والآجل، المخزون والمشتريات والتحويل، ومراجعة الورديات.</p></div>
+    <div class="card"><h3>مساعد صيدلي</h3><p>البيع والورديات، تحصيل المديونيات، والدليفري.</p></div>
+  </div>
+</section>
+
+<section id="todo">
+  <h2>لسه هيتعمل</h2>
+  <p class="sub">مترتبة من الأقرب للأبعد.</p>
+
+  <div class="note">
+    <h3>⏸ مركون دلوقتي: نقل السيستم لسيرفر</h3>
+    <p>الفكرة: الواجهة على جهاز الصيدلية، والـ API وقاعدة البيانات على النت (Supabase للقاعدة، واستضافة تانية للـ API). لازم قبلها إن البيع يتحول أوفلاين لوحده لما النت يقع، وتتظبط النسخ الاحتياطية، ونقل البيانات الحالية.</p>
+  </div>
+
+  <div class="grid" style="margin-top:14px">
+    <div class="card todo now"><h3>قبل التشغيل الحقيقي</h3><ul>
+      <li>صلاحيات على بيانات العملاء والفواتير (دلوقتي أي موظف يشوفها)</li>
+      <li>تجربة HTTPS والكاميرا على كاشير وموبايل حقيقي</li>
+      <li>تجربة البيع أوفلاين على جهاز الكاشير</li>
+      <li>التأكد إن محاولات دخول غلط من جهاز واحد مبتقفلش الصيدلية كلها</li>
+      <li>اختبارات تلقائية للكود</li>
+      <li>دمج الشغل الجديد في الفرع الأساسي ورفعه</li>
+    </ul></div>
+    <div class="card todo next"><h3>شاشات ناقصة (الأساس موجود)</h3><ul>
+      <li>تسجيل سحب دواء من السوق</li>
+      <li>تعديل سعر أو صلاحية تشغيلة موجودة</li>
+      <li>مراجعة الورديات القديمة</li>
+      <li>تعريف وتسجيل مؤشرات الأداء</li>
+      <li>سجل التدقيق</li>
+      <li>أمر شراء بأكتر من صنف</li>
+    </ul></div>
+    <div class="card todo next"><h3>تحسينات</h3><ul>
+      <li>المرتجع من شاشة الكاشير، وإيصال مطبوع له</li>
+      <li>تفاصيل الدفع المقسّم على الإيصال</li>
+      <li>تنبيه للدليفري اللي ما اتسلّمش ومتعملوش مرتجع</li>
+      <li>عجز التحويل يظهر في أرقام الفاقد</li>
+      <li>تنبيه لو النسخ الاحتياطي وقف</li>
+      <li>زرار كاميرا في الجرد</li>
+      <li>البدائل تقارن التركيز والشكل الدوائي، وتشتغل أوفلاين</li>
+    </ul></div>
+    <div class="card todo far"><h3>لقدام</h3><ul>
+      <li>موافقات التأمين الإلكترونية وقوائم الأدوية المغطّاة</li>
+      <li>فوايد أو أقساط على الآجل</li>
+      <li>تتبّع الطيار على الخريطة</li>
+      <li>طباعة باركود داخلي</li>
+      <li>قراءة فواتير الموردين من صورة (OCR)</li>
+      <li>توقّع الطلب وتحليل الأصناف الراكدة</li>
+      <li>متجر أونلاين للصيدلية</li>
+      <li>أكتر من صيدلية على نفس القاعدة</li>
+    </ul></div>
+    <div class="card todo far"><h3>متأجل حالياً</h3><ul>
+      <li>الإيصال الإلكتروني للضرايب (ETA)</li>
+      <li>منظومة تتبّع الدواء (EPTTS)</li>
+    </ul></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">آخر تحديث: 13 ديسمبر 2026. شرح الاستخدام بالتفصيل في ملف دليل الاستخدام (SYSTEM_GUIDE).</footer>
+
+</body>
+</html>
